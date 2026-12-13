@@ -1,12 +1,20 @@
-# PhishAgent
+<img align="right" width="228" src="fishing.gif" alt="A little paper boat fishes a suspicious envelope out of the water" />
 
-**Explainable email triage, from first signal to human review.**
+# PhishAgent 🎣
+
+**Fishing for scammy mails.**
+
+Catch the clues. Leave the inbox untouched.
+
+[Try the sample catch](#try-it-without-signing-in) · [Connect Gmail](#connect-gmail-for-a-private-test) · [View the animation still](fishing-still.png)
 
 PhishAgent has two views: **Live inbox** for scanning and filtering available email metadata, and **Analyse** for inspecting one result with its verdict, evidence, and limitations. It is read-only and does not send, move, delete, or annotate mail.
 
 ## Try it without signing in
 
-From the repository root, start `python -m http.server 8000`, open `http://localhost:8000`, then go to **Live inbox → Try sample cases**. The three fixed examples require no account, credentials, network calls to Gmail, or generated messages.
+![Three fictional sample cases: likely legit, suspected scam, and don’t know. No Gmail sign-in is needed.](sample-catch.png)
+
+From the repository root, start `python -m http.server 8000`, open `http://localhost:8000`, then go to **Live inbox → Try sample cases**. The three fictional cases let you test the dashboard without a Gmail account connection.
 
 | Sample | What the example contains | Outcome |
 | --- | --- | --- |
@@ -14,7 +22,7 @@ From the repository root, start `python -m http.server 8000`, open `http://local
 | B · Conflicting signals | A reported authentication failure and a different reply-to domain | **Suspected scam** |
 | C · Missing evidence | Not enough authentication information | **Don’t know** |
 
-Click a total to filter the list, open **Why this label?** to see the reasons, or select **Analyse** for the full panel. Sample data is cleared after you connect a real account.
+Click a total to filter the catch, open **Why this label?** to see what it picked up, or select **Analyse** for the full panel. Sample data is cleared after you connect a real account.
 
 ## Connect Gmail for a private test
 
