@@ -1,6 +1,6 @@
-<img align="right" width="228" src="fishing.gif" alt="A little paper boat fishes a suspicious envelope out of the water" />
-
 # PhishAgent 🎣
+
+<img align="right" width="278" src="fishing.gif" alt="Green envelopes swim past, a yellow uncertain envelope is tossed back for review, and a red suspicious envelope is reeled in" />
 
 **Fishing for scammy mails.**
 
