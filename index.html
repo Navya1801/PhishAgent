@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; connect-src https://gmail.googleapis.com https://accounts.google.com https://oauth2.googleapis.com; frame-src https://accounts.google.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>PhishAgent | Gmail inbox</title><link rel="stylesheet" href="style.css"><script src="https://accounts.google.com/gsi/client" defer></script><script src="app.js" defer></script>
+</head><body>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><span class="name">PhishAgent</span><span class="tag">Email triage &amp; explanation</span></div>
+  <nav class="modes" aria-label="PhishAgent views"><button id="nav-analyse" type="button" class="on" aria-pressed="true">Analyse</button><button id="nav-inbox" type="button" aria-pressed="false">Live inbox</button></nav>
+  <div class="health" id="health"><span class="dot" aria-hidden="true"></span><span id="connection">Not connected</span></div>
+</header>
+
+<main class="grid" id="mode-analyse">
+  <section class="pane input" aria-labelledby="email-heading">
+    <div class="pane-head"><h2 id="email-heading">E-mail</h2><div class="head-actions"><button class="link-btn" id="open-inbox" type="button">Open Gmail inbox</button><button class="link-btn" id="clear-selection" type="button" disabled>Clear</button></div></div>
+    <label class="muted" for="message-choice">Loaded email</label>
+    <select id="message-choice" disabled aria-label="Loaded email"><option value="">No email selected</option></select>
+    <pre id="raw" class="message-preview" aria-label="Selected email metadata">No message selected. Connect Gmail in Live inbox to load emails.</pre>
+    <div class="input-foot"><span class="hint">Read-only · Headers and Gmail labels</span><button class="primary" id="analyse" type="button" disabled>Analyse</button></div>
+  </section>
+  <section class="pane output" aria-label="Analysis results">
+    <div id="empty" class="empty"><div class="pipeline static" aria-hidden="true"><span>Parse</span><i></i><span>Plan</span><i></i><span>Act</span><i></i><span>Fuse</span><i></i><span>Reflect</span><i></i><span>Explain</span></div><p>Choose an email from Live inbox, then review the verdict, the signals behind it, and what wasn’t checked.</p></div>
+    <div id="result" hidden>
+      <div class="verdict"><div><div class="eyebrow">Verdict</div><div class="v-word" id="verdict" role="status"></div></div><div class="v-risk"><div class="eyebrow">Mail type</div><p id="mail-category"></p></div></div>
+      <p class="headline" id="narrative"></p>
+      <div class="block"><div class="block-head"><h3>Pipeline</h3></div><div class="pipeline" aria-label="Completed review steps"><span class="st done">Parse</span><i></i><span class="st done">Act</span><i></i><span class="st done">Fuse</span><i></i><span class="st done">Explain</span></div></div>
+      <div class="block"><div class="block-head"><h3>Checks</h3><span class="muted">From available email metadata</span></div><div class="agents" id="checks"></div></div>
+      <div class="block"><div class="block-head"><h3>Live log</h3></div><ol class="trace live"><li id="metadata-source">Loaded metadata from Gmail.</li><li>Checked sender authentication, reply-to information and Gmail labels.</li><li>Left message links, attachments, and content untouched.</li></ol></div>
+      <nav class="tabs" aria-label="Analysis details"><button type="button" class="on" data-detail="evidence" aria-pressed="true">Evidence</button><button type="button" data-detail="links" aria-pressed="false">Links</button><button type="button" data-detail="json" aria-pressed="false">JSON</button></nav>
+      <div id="detail-evidence" class="tab"><details id="why-selected" class="diagnosis"><summary>Why this label?</summary><ul class="findings" id="verdict-reasons"></ul></details></div>
+      <div id="detail-links" class="tab" hidden><p>Links were not opened or inspected. This dashboard does not read the message body.</p></div>
+      <div id="detail-json" class="tab" hidden><pre class="json" id="verdict-json"></pre></div>
+    </div>
+  </section>
+</main>
+
+<main class="inbox" id="mode-inbox" hidden>
+  <div class="inbox-head"><div><h2>Live inbox</h2><p class="muted">Scan your recent Gmail messages. No random examples are generated.</p></div><div class="inbox-ctl"><button class="link-btn" id="try-samples" type="button">Try sample cases</button><button class="link-btn" id="disconnect" type="button" hidden>Disconnect and clear</button><button class="primary" id="scan" type="button" disabled>Scan inbox</button></div></div>
+  <details id="setup" class="setup-compact" open><summary>One-time test setup</summary><p>Enable Gmail API, create a <b>Web application</b> OAuth client, and add yourself as a test user. Use this <b>Authorized JavaScript origin</b>: <code id="origin"></code></p>
+  <label for="client">OAuth client ID</label><div class="oauth-client-row"><input id="client" maxlength="180" autocomplete="off" spellcheck="false" placeholder="…apps.googleusercontent.com"><button class="primary" id="connect" type="button">Connect Gmail</button></div><small>Client ID only. Never paste a password, client secret, or token.</small>
+  <p><a href="https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid" target="_blank" rel="noopener noreferrer">Google’s setup guide</a></p></details>
+  <p role="status" id="status">Connect Gmail to start.</p>
+  <div class="stats risk-cards" id="risk-cards" aria-label="Message assessment totals"></div>
+  <div id="filters" class="samples" aria-label="Filter by mail type"></div>
+  <p id="summary" class="muted" aria-live="polite">No messages loaded.</p>
+  <div class="feed-head"><span>Verdict</span><span>Mail type</span><span>Message</span><span>Review</span></div>
+  <ul class="feed" id="feed" aria-label="Inbox messages"></ul>
+  <button type="button" class="link-btn" id="more" hidden>Load 25 more</button>
+</main>
+<footer class="scope">Labels reflect the available evidence, not proof an email is safe or a scam. Nothing is stored. <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">Manage Google permissions</a>.</footer>
+</body></html>
