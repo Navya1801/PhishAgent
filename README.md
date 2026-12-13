@@ -1,4 +1,4 @@
-# PhishAgent 🎣
+# PhishAgent
 
 <img align="right" width="278" src="fishing.gif" alt="Green envelopes swim past, a yellow uncertain envelope is tossed back for review, and a red suspicious envelope is reeled in" />
 
