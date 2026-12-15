@@ -34,9 +34,18 @@ PhishAgent uses only the [Gmail metadata scope](https://developers.google.com/wo
 
 ## What happens under the hood
 
-```text
-Google consent → read-only inbox metadata → local rules
-                → mail type + risk total → evidence and review
+```mermaid
+flowchart TD
+    Start["Open PhishAgent"] --> Mode{"Choose a mode"}
+    Mode -->|Sample cases| Sample["Load three fictional examples<br/>No sign-in needed"]
+    Mode -->|Live inbox| Consent{"Approve read-only<br/>Gmail metadata access?"}
+    Consent -->|No| Idle["No inbox scan"]
+    Consent -->|Yes| Metadata["Select Scan inbox<br/>Read up to 25 messages per page"]
+    Sample --> Rules["Apply local rules to available metadata"]
+    Metadata --> Rules
+    Rules --> Verdict["Assign a mail type and risk label<br/>Likely legit, suspected scam, or don’t know"]
+    Verdict --> Inbox["Live inbox: see counts and filter results"]
+    Inbox --> Analyse["Analyse: review the verdict, evidence, and limitations"]
 ```
 
 - Scanning starts with 25 inbox messages. The dashboard reads sender, subject, date, Gmail labels, and selected authentication and reply-to headers.
